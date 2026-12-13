@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060a1a">
+  <meta name="description" content="Una postal de Navidad interactiva: mueve el móvil y sopla para hacer nevar.">
+  <title>Feliz Navidad</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card" id="card">
+    <div class="scene" aria-hidden="true">
+      <div class="sky"></div>
+      <div class="stars" data-depth="0.25"></div>
+      <div class="moon" data-depth="0.45"></div>
+      <div class="hill hill--far" data-depth="0.5"></div>
+      <div class="hill hill--near" data-depth="0.7"></div>
+      <div class="ground" data-depth="0.35"></div>
+
+      <div class="tree" data-depth="1.05">
+        <span class="tree__star"></span>
+        <span class="tree__layer tree__layer--top"></span>
+        <span class="tree__layer tree__layer--mid"></span>
+        <span class="tree__layer tree__layer--base"></span>
+        <span class="tree__trunk"></span>
+      </div>
+
+      <div class="fireplace" data-depth="0.9">
+        <span class="fireplace__chimney"></span>
+        <span class="fireplace__body"></span>
+        <span class="fireplace__mantel"></span>
+        <span class="fireplace__glow"></span>
+        <span class="fireplace__opening">
+          <span class="flame flame--1"></span>
+          <span class="flame flame--2"></span>
+          <span class="flame flame--3"></span>
+          <span class="fireplace__logs"></span>
+        </span>
+      </div>
+    </div>
+
+    <canvas class="snow" id="snow"></canvas>
+
+    <header class="greeting">
+      <p class="greeting__kicker">Feliz Navidad</p>
+      <h1 class="greeting__name"><span id="name">familia</span></h1>
+      <p class="greeting__wish">Que la nieve te traiga un año lleno de luz.</p>
+    </header>
+
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+    <div class="overlay" id="overlay">
+      <div class="overlay__panel">
+        <p class="overlay__kicker">Una postal para ti</p>
+        <p class="overlay__text">Sopla al micrófono para desatar la nieve y mueve el móvil para mirar alrededor.</p>
+        <button class="overlay__button" id="start" type="button">Abrir la postal</button>
+        <p class="overlay__hint">Sin permisos también se ve: la postal se queda quieta.</p>
+      </div>
+    </div>
+
+    <noscript><p class="noscript">Activa JavaScript para ver la postal.</p></noscript>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

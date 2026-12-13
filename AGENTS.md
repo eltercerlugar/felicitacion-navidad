@@ -1,0 +1,38 @@
+# AGENTS.md
+
+Interactive Christmas greeting. Spanish project: README, idea.md and UI copy are in Spanish.
+
+## What it is
+Mobile web card opened from a shared URL on a smartphone:
+- Same URL for everyone; the recipient name comes from a URL query parameter.
+- Reacts to phone sensors: microphone (blowing) and motion/orientation (movement).
+- One full-screen scene, no scrolling: CSS-drawn scenery (tree, fireplace, snow).
+  No personal photos or names baked into the site.
+`idea.md` is the spec; `README.md` documents the URL format and publishing.
+
+## Stack
+- Vanilla HTML/CSS/JS in `index.html`, `styles.css`, `script.js`:
+  no build step, no package manager, no frameworks.
+- Do not add npm, bundlers, or frameworks unless the user asks.
+- Artwork is CSS shapes and gradients; no image files, CDNs, or external fonts.
+- Hosted with GitHub Pages (branch `main`, repo root) over HTTPS; the repo is public.
+- Preview with `python -m http.server`. Microphone and motion APIs need a secure
+  context: `localhost` or HTTPS. A phone hitting a LAN `http://IP` URL is not a
+  secure context, so test sensors on the Pages URL or via an HTTPS tunnel.
+
+## Constraints that are easy to break
+- Fit the whole card in the phone viewport (`100dvh`, `overflow: hidden`); the
+  design is portrait-first with a best-effort landscape layout.
+- Sensor APIs are permission-gated and not universal: iOS needs a user-gesture
+  request for motion, mic needs `getUserMedia`. Degrade gracefully when denied
+  or unsupported (pointer drag is the fallback for looking around).
+- Personalization is `?nombre=`, defaulting to `familia` when absent/empty;
+  render it with `textContent`, never HTML. Keep the URL decode and the 32-char cap.
+- Privacy: never commit family photos or real names; everything is client-side,
+  no tracking, no server.
+- Do not break the "one screen, no scroll" rule or the shared-URL important name.
+
+## Testing
+No automated tests, lint, or typecheck exist. Verify layout in mobile DevTools
+emulation (portrait and landscape); verify sensors on a real phone. GitHub Pages
+may serve cached files after deploy: hard-refresh when testing.

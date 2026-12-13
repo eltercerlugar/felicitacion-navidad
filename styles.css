@@ -1,0 +1,575 @@
+:root {
+  --ink: #f7f3e8;
+  --gold: #f6d98a;
+  --night: #060a1a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --brick:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 2px, transparent 2px 15px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 26px),
+    linear-gradient(160deg, #a05a45, #6f372c);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--night);
+}
+
+/* Scene ------------------------------------------------------------------ */
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+.sky {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(ellipse 120% 70% at 70% 0%, rgba(62, 88, 158, 0.35), transparent 60%),
+    linear-gradient(180deg, #040713 0%, #0b1230 42%, #1a2650 72%, #2a3a68 100%);
+}
+
+.stars {
+  position: absolute;
+  inset: -12%;
+  opacity: 0.9;
+  background-image:
+    radial-gradient(1.8px 1.8px at 18% 12%, #ffffff 45%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 72% 8%, #ffffff 45%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 34% 22%, #ffffff 45%, transparent 52%),
+    radial-gradient(2px 2px at 86% 18%, #ffffff 45%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 12% 34%, #ffffff 45%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 58% 30%, #ffffff 45%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 92% 42%, #ffffff 45%, transparent 52%),
+    radial-gradient(1.8px 1.8px at 44% 8%, #ffffff 45%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 6% 18%, #ffffff 45%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 64% 46%, #ffffff 45%, transparent 52%),
+    radial-gradient(1.8px 1.8px at 26% 6%, #ffffff 45%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 80% 32%, #ffffff 45%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 38% 40%, #ffffff 45%, transparent 52%),
+    radial-gradient(2px 2px at 52% 16%, #ffffff 45%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 8% 48%, #ffffff 45%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 90% 58%, #ffffff 45%, transparent 52%);
+  animation: twinkle 7s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+.moon {
+  position: absolute;
+  top: 22%;
+  right: 9%;
+  width: clamp(54px, 13vmin, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffdf4, #f4e9c9 58%, #d9c99a);
+  box-shadow:
+    0 0 34px 10px rgba(255, 245, 200, 0.32),
+    0 0 90px 30px rgba(255, 245, 200, 0.12);
+}
+
+.hill {
+  position: absolute;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.hill--far {
+  left: -20%;
+  bottom: 17%;
+  width: 140%;
+  height: 24%;
+  background: linear-gradient(180deg, #1b2a55, #111a38);
+  opacity: 0.9;
+}
+
+.hill--near {
+  left: -20%;
+  bottom: 12%;
+  width: 140%;
+  height: 22%;
+  background: linear-gradient(180deg, #243761, #16213f);
+}
+
+.ground {
+  position: absolute;
+  left: -15%;
+  bottom: 0;
+  width: 130%;
+  height: 26%;
+  border-radius: 50% 50% 0 0 / 22% 22% 0 0;
+  background-color: #e8f1ff;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.7) 0 1.5px, transparent 2.5px),
+    linear-gradient(180deg, #f7fbff, #dbe7f7 45%, #b9cbe6);
+  background-size: 120px 90px, 90px 70px, 100% 100%;
+  box-shadow: inset 0 12px 22px rgba(255, 255, 255, 0.8);
+}
+
+/* Tree ------------------------------------------------------------------- */
+.tree {
+  position: absolute;
+  left: clamp(4px, 4vw, 32px);
+  bottom: 10vh;
+  width: clamp(140px, 44vmin, 300px);
+  height: clamp(220px, 42vh, 420px);
+  z-index: 3;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.35));
+  will-change: transform;
+}
+
+.tree__layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  background-color: #1e6b3f;
+}
+
+.tree__layer--base {
+  bottom: 12%;
+  width: 100%;
+  height: 48%;
+  background-image:
+    radial-gradient(circle at 30% 78%, #f6d98a 0 3.2%, transparent 3.7%),
+    radial-gradient(circle at 68% 82%, #e05d5d 0 2.8%, transparent 3.3%),
+    radial-gradient(circle at 48% 62%, #9fd6ff 0 3%, transparent 3.5%),
+    radial-gradient(circle at 78% 58%, #f6d98a 0 2.4%, transparent 2.9%),
+    linear-gradient(160deg, #2f7d4f, #14532d 62%, #0b3a20);
+}
+
+.tree__layer--mid {
+  bottom: 34%;
+  width: 78%;
+  height: 42%;
+  background-image:
+    radial-gradient(circle at 36% 70%, #e05d5d 0 3.2%, transparent 3.7%),
+    radial-gradient(circle at 66% 74%, #9fd6ff 0 2.6%, transparent 3.1%),
+    linear-gradient(160deg, #35895a, #175a32 62%, #0d4025);
+}
+
+.tree__layer--top {
+  bottom: 56%;
+  width: 56%;
+  height: 38%;
+  background-image:
+    radial-gradient(circle at 46% 70%, #f6d98a 0 3.4%, transparent 3.9%),
+    linear-gradient(160deg, #3a9261, #1a6337 62%, #0f4728);
+}
+
+.tree__trunk {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 12%;
+  height: 14%;
+  transform: translateX(-50%);
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(90deg, #5b3620, #8a5533 45%, #4a2a18);
+}
+
+.tree__star {
+  position: absolute;
+  left: 50%;
+  top: -7%;
+  width: 24%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  background: linear-gradient(180deg, #fff3c4, #f6cf6a 55%, #e3a93c);
+  filter: drop-shadow(0 0 8px rgba(255, 226, 140, 0.8));
+  animation: starPulse 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes starPulse {
+  from { filter: drop-shadow(0 0 5px rgba(255, 226, 140, 0.6)); }
+  to { filter: drop-shadow(0 0 14px rgba(255, 226, 140, 1)); }
+}
+
+/* Fireplace -------------------------------------------------------------- */
+.fireplace {
+  position: absolute;
+  right: clamp(6px, 4vw, 28px);
+  bottom: 10vh;
+  width: clamp(130px, 34vmin, 240px);
+  height: clamp(150px, 30vh, 280px);
+  z-index: 3;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.35));
+  will-change: transform;
+}
+
+.fireplace__chimney,
+.fireplace__body {
+  position: absolute;
+  background-color: #7d4033;
+  background-image: var(--brick);
+}
+
+.fireplace__chimney {
+  left: 34%;
+  bottom: 76%;
+  width: 32%;
+  height: 28%;
+  border-radius: 4px 4px 0 0;
+}
+
+.fireplace__body {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 80%;
+  border-radius: 6px 6px 0 0;
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.18),
+    inset 0 -14px 24px rgba(0, 0, 0, 0.28);
+}
+
+.fireplace__mantel {
+  position: absolute;
+  left: -6%;
+  bottom: 62%;
+  width: 112%;
+  height: 8%;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #9a6a43, #6b4426 70%, #4e3019);
+  box-shadow:
+    0 -3px 0 rgba(255, 255, 255, 0.75),
+    0 6px 12px rgba(0, 0, 0, 0.35);
+  z-index: 3;
+}
+
+.fireplace__glow {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 120%;
+  height: 72%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 82%, rgba(255, 158, 66, 0.5), transparent 68%);
+  filter: blur(12px);
+  animation: glowPulse 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+.fireplace__opening {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: 66%;
+  height: 54%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  border-radius: 46% 46% 6px 6px / 34% 34% 6px 6px;
+  background: radial-gradient(ellipse at 50% 100%, #3a1608, #150805 70%);
+  box-shadow:
+    inset 0 10px 22px rgba(0, 0, 0, 0.85),
+    inset 0 -6px 14px rgba(255, 140, 60, 0.25);
+  z-index: 2;
+}
+
+.flame {
+  position: absolute;
+  bottom: 15%;
+  border-radius: 50% 50% 42% 42% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 100%, #fff3b0 0%, #ffd166 30%, #ff9f43 55%, #ef6b2b 76%, transparent 80%);
+  transform-origin: 50% 100%;
+  animation: flame 1.5s ease-in-out infinite alternate;
+}
+
+.flame--1 {
+  left: 20%;
+  width: 30%;
+  height: 46%;
+  animation-delay: -0.4s;
+}
+
+.flame--2 {
+  left: 38%;
+  width: 34%;
+  height: 60%;
+  animation-delay: -0.9s;
+}
+
+.flame--3 {
+  left: 59%;
+  width: 28%;
+  height: 42%;
+  animation-delay: -0.2s;
+}
+
+@keyframes flame {
+  from { transform: scale(0.92, 0.9) translateY(2%); opacity: 0.85; }
+  to { transform: scale(1.05, 1.08) translateY(-2%); opacity: 1; }
+}
+
+.fireplace__logs {
+  position: absolute;
+  left: 12%;
+  bottom: 10%;
+  width: 76%;
+  height: 12%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #7a4426, #3f2113);
+  box-shadow: inset 0 2px 2px rgba(255, 180, 90, 0.45);
+  transform: rotate(-2deg);
+}
+
+/* Snow ------------------------------------------------------------------- */
+.snow {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Greeting --------------------------------------------------------------- */
+.greeting {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 3.2vh);
+  left: 0;
+  right: 0;
+  z-index: 7;
+  padding: 0 6vw;
+  text-align: center;
+  pointer-events: none;
+}
+
+.greeting__kicker {
+  margin: 0 0 0.55em;
+  font-size: clamp(0.72rem, 2.4vmin, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.greeting__name {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.1rem, 10.5vmin, 4.6rem);
+  line-height: 1.05;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+  text-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.55),
+    0 0 30px rgba(246, 217, 138, 0.18);
+}
+
+.greeting__wish {
+  margin: 0.8em auto 0;
+  max-width: 26ch;
+  font-size: clamp(0.82rem, 2.6vmin, 1rem);
+  line-height: 1.4;
+  color: rgba(235, 241, 255, 0.82);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+/* Toast ------------------------------------------------------------------ */
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  z-index: 9;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 0.65em 1.05em;
+  transform: translate(-50%, 10px);
+  border-radius: 999px;
+  background: rgba(8, 14, 30, 0.85);
+  border: 1px solid rgba(246, 217, 138, 0.22);
+  color: #e8eefb;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Overlay ---------------------------------------------------------------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 6vw;
+  background: radial-gradient(circle at 50% 30%, rgba(10, 16, 38, 0.55), rgba(4, 7, 18, 0.92));
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.overlay__panel {
+  width: min(100%, 30rem);
+  max-height: 88dvh;
+  overflow: auto;
+  padding: clamp(22px, 6vw, 38px);
+  border-radius: 26px;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(26, 39, 78, 0.94), rgba(11, 18, 40, 0.95));
+  border: 1px solid rgba(246, 217, 138, 0.26);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.overlay__kicker {
+  margin: 0 0 0.9em;
+  font-size: clamp(0.72rem, 2.4vmin, 0.85rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.overlay__text {
+  margin: 0;
+  font-size: clamp(0.95rem, 2.9vmin, 1.1rem);
+  line-height: 1.55;
+  color: rgba(240, 244, 255, 0.92);
+}
+
+.overlay__button {
+  margin-top: 1.4rem;
+  padding: 0.9em 1.7em;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  color: #1b1405;
+  background: linear-gradient(180deg, #ffe9a8, #f6cf6a);
+  box-shadow:
+    0 10px 24px rgba(246, 207, 106, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.overlay__button:active {
+  transform: scale(0.97);
+  box-shadow: 0 6px 16px rgba(246, 207, 106, 0.24);
+}
+
+.overlay__button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.overlay__hint {
+  margin: 1.1rem 0 0;
+  font-size: clamp(0.72rem, 2.3vmin, 0.82rem);
+  line-height: 1.45;
+  color: rgba(190, 204, 235, 0.72);
+}
+
+.noscript {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 45%;
+  z-index: 11;
+  margin: 0;
+  text-align: center;
+  color: #ffffff;
+}
+
+/* Landscape: keep everything visible on short screens --------------------- */
+@media (orientation: landscape) and (max-height: 600px) {
+  .greeting {
+    top: calc(env(safe-area-inset-top, 0px) + 2.4vh);
+  }
+
+  .greeting__kicker,
+  .greeting__wish {
+    display: none;
+  }
+
+  .greeting__name {
+    font-size: clamp(1.5rem, 7.5vh, 3rem);
+  }
+
+  .tree {
+    height: 68vh;
+    width: clamp(104px, 22vh, 230px);
+    bottom: 14vh;
+  }
+
+  .fireplace {
+    height: 42vh;
+    width: clamp(104px, 18vh, 210px);
+    bottom: 14vh;
+  }
+
+  .moon {
+    top: 6%;
+    right: 10%;
+    width: clamp(40px, 12vh, 74px);
+  }
+
+  .overlay__panel {
+    max-height: 92dvh;
+  }
+}
+
+/* Accessibility ----------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .stars,
+  .tree__star,
+  .flame,
+  .fireplace__glow {
+    animation: none;
+  }
+
+  .overlay,
+  .toast {
+    transition-duration: 0.01ms;
+  }
+}
