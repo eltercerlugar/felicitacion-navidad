@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060a1a">
-  <meta name="description" content="Una postal de Navidad interactiva: mueve el móvil y sopla para hacer nevar.">
+  <meta name="description" content="Una postal de Navidad interactiva: mueve el móvil para descubrir a Papá Noel y la Catedral de León, y sopla para hacer nevar.">
   <title>Feliz Navidad</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,49 +13,113 @@
     <div class="scene" aria-hidden="true">
       <div class="sky"></div>
       <div class="stars" data-depth="0.25"></div>
-      <div class="moon" data-depth="0.45"></div>
-      <div class="hill hill--far" data-depth="0.5"></div>
-      <div class="hill hill--near" data-depth="0.7"></div>
-      <div class="ground" data-depth="0.35"></div>
 
-      <div class="tree" data-depth="0.85">
+      <div class="reveal reveal--santa">
+        <div class="santa">
+          <span class="santa__body"></span>
+          <span class="santa__fur"></span>
+          <span class="santa__belt"></span>
+          <span class="santa__buckle"></span>
+          <span class="santa__beard"></span>
+          <span class="santa__face"></span>
+          <span class="santa__ear santa__ear--left"></span>
+          <span class="santa__ear santa__ear--right"></span>
+          <span class="santa__brow santa__brow--left"></span>
+          <span class="santa__brow santa__brow--right"></span>
+          <span class="santa__eye santa__eye--left"></span>
+          <span class="santa__eye santa__eye--right"></span>
+          <span class="santa__cheek santa__cheek--left"></span>
+          <span class="santa__cheek santa__cheek--right"></span>
+          <span class="santa__nose"></span>
+          <span class="santa__mustache santa__mustache--left"></span>
+          <span class="santa__mustache santa__mustache--right"></span>
+          <span class="santa__hat"></span>
+          <span class="santa__brim"></span>
+          <span class="santa__pompom"></span>
+        </div>
+      </div>
+
+      <div class="reveal reveal--cathedral">
+        <svg class="cathedral" viewBox="0 0 220 340" preserveAspectRatio="xMidYMax meet" role="presentation" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="cStone" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#edf2fd"/>
+              <stop offset="0.55" stop-color="#c4d0e8"/>
+              <stop offset="1" stop-color="#8a98bd"/>
+            </linearGradient>
+            <linearGradient id="cSpire" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e2eaf9"/>
+              <stop offset="0.6" stop-color="#a8b6d6"/>
+              <stop offset="1" stop-color="#7684ac"/>
+            </linearGradient>
+            <radialGradient id="cRose" cx="0.5" cy="0.42" r="0.62">
+              <stop offset="0" stop-color="#fff9dc"/>
+              <stop offset="0.6" stop-color="#f6d98a"/>
+              <stop offset="1" stop-color="#bd9548"/>
+            </radialGradient>
+          </defs>
+
+          <path d="M14 132 L42 12 L70 132 Z" fill="url(#cSpire)"/>
+          <path d="M150 132 L178 12 L206 132 Z" fill="url(#cSpire)"/>
+          <path d="M42 12 L46 40 L38 40 Z" fill="#f4f8ff"/>
+          <path d="M178 12 L182 40 L174 40 Z" fill="#f4f8ff"/>
+
+          <rect x="14" y="130" width="56" height="210" fill="url(#cStone)"/>
+          <rect x="150" y="130" width="56" height="210" fill="url(#cStone)"/>
+
+          <path d="M62 162 L110 82 L158 162 Z" fill="url(#cStone)"/>
+          <rect x="62" y="158" width="96" height="182" fill="url(#cStone)"/>
+
+          <rect x="58" y="250" width="104" height="5" fill="#7d8bb0" opacity="0.8"/>
+          <rect x="14" y="244" width="56" height="4" fill="#7d8bb0" opacity="0.8"/>
+          <rect x="150" y="244" width="56" height="4" fill="#7d8bb0" opacity="0.8"/>
+
+          <path d="M30 232 L30 170 Q42 146 54 170 L54 232 Z" fill="#2f3b60"/>
+          <path d="M34 228 L34 172 Q42 156 50 172 L50 228 Z" fill="url(#cRose)" opacity="0.85"/>
+          <path d="M166 232 L166 170 Q178 146 190 170 L190 232 Z" fill="#2f3b60"/>
+          <path d="M170 228 L170 172 Q178 156 186 172 L186 228 Z" fill="url(#cRose)" opacity="0.85"/>
+          <path d="M32 166 L32 152 Q42 138 52 152 L52 166 Z" fill="#2f3b60"/>
+          <path d="M168 166 L168 152 Q178 138 188 152 L188 166 Z" fill="#2f3b60"/>
+
+          <circle cx="110" cy="154" r="31" fill="url(#cRose)" stroke="#7d8bb0" stroke-width="3"/>
+          <circle cx="110" cy="154" r="22" fill="none" stroke="#b0843a" stroke-width="2" opacity="0.75"/>
+          <g stroke="#b0843a" stroke-width="2" opacity="0.7">
+            <line x1="110" y1="123" x2="110" y2="185"/>
+            <line x1="79" y1="154" x2="141" y2="154"/>
+            <line x1="88" y1="132" x2="132" y2="176"/>
+            <line x1="132" y1="132" x2="88" y2="176"/>
+          </g>
+          <circle cx="110" cy="154" r="6" fill="#fff6cf"/>
+
+          <path d="M110 82 L110 66 M103 72 L117 72" stroke="#f6d98a" stroke-width="3" stroke-linecap="round"/>
+
+          <path d="M92 340 L92 280 Q110 252 128 280 L128 340 Z" fill="#26314f"/>
+          <path d="M95 340 L95 282 Q110 260 125 282 L125 340 Z" fill="#161d33"/>
+          <path d="M72 340 L72 300 Q82 284 92 300 L92 340 Z" fill="#26314f"/>
+          <path d="M128 340 L128 300 Q138 284 148 300 L148 340 Z" fill="#26314f"/>
+          <path d="M92 340 L92 280 Q110 252 128 280" fill="none" stroke="#f6d98a" stroke-width="2" opacity="0.75"/>
+          <path d="M72 340 L72 300 Q82 284 92 300" fill="none" stroke="#f6d98a" stroke-width="1.6" opacity="0.6"/>
+          <path d="M128 340 L128 300 Q138 284 148 300" fill="none" stroke="#f6d98a" stroke-width="1.6" opacity="0.6"/>
+
+          <rect x="14" y="130" width="5" height="210" fill="#6e7ca4" opacity="0.55"/>
+          <rect x="65" y="130" width="5" height="210" fill="#6e7ca4" opacity="0.45"/>
+          <rect x="155" y="130" width="5" height="210" fill="#6e7ca4" opacity="0.45"/>
+          <rect x="204" y="130" width="5" height="210" fill="#6e7ca4" opacity="0.55"/>
+
+          <g stroke="#7d8bb0" stroke-width="1" opacity="0.35">
+            <line x1="14" y1="200" x2="70" y2="200"/>
+            <line x1="150" y1="200" x2="206" y2="200"/>
+            <line x1="62" y1="230" x2="158" y2="230"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="tree" data-depth="0.4">
         <span class="tree__star"></span>
         <span class="tree__layer tree__layer--top"></span>
         <span class="tree__layer tree__layer--mid"></span>
         <span class="tree__layer tree__layer--base"></span>
         <span class="tree__trunk"></span>
-      </div>
-
-      <div class="elf" data-depth="0.35">
-        <div class="elf__inner">
-          <span class="elf__body"></span>
-          <span class="elf__belt"></span>
-          <span class="elf__boot elf__boot--left"></span>
-          <span class="elf__boot elf__boot--right"></span>
-          <span class="elf__collar"></span>
-          <span class="elf__ear elf__ear--left"></span>
-          <span class="elf__ear elf__ear--right"></span>
-          <span class="elf__head"></span>
-          <span class="elf__eye elf__eye--left"></span>
-          <span class="elf__eye elf__eye--right"></span>
-          <span class="elf__nose"></span>
-          <span class="elf__smile"></span>
-          <span class="elf__hat"></span>
-          <span class="elf__bell"></span>
-        </div>
-      </div>
-
-      <div class="fireplace" data-depth="0.75">
-        <span class="fireplace__chimney"></span>
-        <span class="fireplace__body"></span>
-        <span class="fireplace__mantel"></span>
-        <span class="fireplace__glow"></span>
-        <span class="fireplace__opening">
-          <span class="flame flame--1"></span>
-          <span class="flame flame--2"></span>
-          <span class="flame flame--3"></span>
-          <span class="fireplace__logs"></span>
-        </span>
       </div>
     </div>
 
@@ -74,7 +138,7 @@
     <div class="overlay" id="overlay">
       <div class="overlay__panel">
         <p class="overlay__kicker">Una postal para ti</p>
-        <p class="overlay__text">Sopla al micrófono para desatar la nieve y mueve el móvil para mirar alrededor.</p>
+        <p class="overlay__text">Sopla al micrófono para desatar la nieve y mueve el móvil a los lados para descubrir dos sorpresas.</p>
         <button class="overlay__button" id="start" type="button">Abrir la postal</button>
         <p class="overlay__hint">Sin permisos también se ve: la postal se queda quieta.</p>
       </div>

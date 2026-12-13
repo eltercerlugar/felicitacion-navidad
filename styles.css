@@ -4,10 +4,9 @@
   --night: #060a1a;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --brick:
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 2px, transparent 2px 15px),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 26px),
-    linear-gradient(160deg, #a05a45, #6f372c);
+  --red: #b53027;
+  --red-dark: #7d1c16;
+  --fur: #fbf8ef;
 }
 
 *,
@@ -84,64 +83,276 @@ body {
   to { opacity: 1; }
 }
 
-.moon {
+/* Surprise reveals (driven by tilt) --------------------------------------- */
+.reveal {
   position: absolute;
-  top: 22%;
-  right: 9%;
-  width: clamp(54px, 13vmin, 96px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fffdf4, #f4e9c9 58%, #d9c99a);
-  box-shadow:
-    0 0 34px 10px rgba(255, 245, 200, 0.32),
-    0 0 90px 30px rgba(255, 245, 200, 0.12);
-}
-
-.hill {
-  position: absolute;
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-}
-
-.hill--far {
-  left: -20%;
-  bottom: 17%;
-  width: 140%;
-  height: 24%;
-  background: linear-gradient(180deg, #1b2a55, #111a38);
-  opacity: 0.9;
-}
-
-.hill--near {
-  left: -20%;
-  bottom: 12%;
-  width: 140%;
-  height: 22%;
-  background: linear-gradient(180deg, #243761, #16213f);
-}
-
-.ground {
-  position: absolute;
-  left: -15%;
   bottom: 0;
-  width: 130%;
-  height: 26%;
-  border-radius: 50% 50% 0 0 / 22% 22% 0 0;
-  background-color: #e8f1ff;
-  background-image:
-    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
-    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.7) 0 1.5px, transparent 2.5px),
-    linear-gradient(180deg, #f7fbff, #dbe7f7 45%, #b9cbe6);
-  background-size: 120px 90px, 90px 70px, 100% 100%;
-  box-shadow: inset 0 12px 22px rgba(255, 255, 255, 0.8);
+  z-index: 4;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.reveal--santa {
+  left: 0;
+  width: min(74vw, 330px);
+  height: min(62vh, 520px);
+  transform: translate3d(-108%, 0, 0);
+}
+
+.reveal--cathedral {
+  right: 0;
+  width: min(64vw, 300px);
+  height: min(72vh, 560px);
+  transform: translate3d(108%, 0, 0);
+}
+
+.cathedral {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter:
+    drop-shadow(0 0 18px rgba(246, 217, 138, 0.22))
+    drop-shadow(0 14px 24px rgba(0, 0, 0, 0.45));
+}
+
+/* Papá Noel --------------------------------------------------------------- */
+.santa {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
+}
+
+.santa__body {
+  position: absolute;
+  left: 2%;
+  bottom: -2%;
+  width: 96%;
+  height: 37%;
+  z-index: 1;
+  border-radius: 48% 48% 0 0 / 40% 40% 0 0;
+  background: radial-gradient(ellipse at 50% 18%, #d2453a, var(--red) 46%, var(--red-dark) 100%);
+  box-shadow:
+    inset -14px -10px 24px rgba(0, 0, 0, 0.28),
+    inset 12px 8px 18px rgba(255, 255, 255, 0.12);
+}
+
+.santa__fur {
+  position: absolute;
+  left: 43%;
+  bottom: 0;
+  width: 14%;
+  height: 36%;
+  z-index: 2;
+  border-radius: 40% 40% 0 0;
+  background: linear-gradient(90deg, #e6e1d3, var(--fur) 45%, #d7d2c3);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+}
+
+.santa__belt {
+  position: absolute;
+  left: 3%;
+  bottom: 5%;
+  width: 94%;
+  height: 7%;
+  z-index: 2;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #33241a, #1c120b);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.santa__buckle {
+  position: absolute;
+  left: 44%;
+  bottom: 4%;
+  width: 12%;
+  height: 9%;
+  z-index: 3;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ffe9a8, #d9a441);
+  box-shadow: inset 0 0 0 2px rgba(90, 60, 10, 0.35);
+}
+
+.santa__beard {
+  position: absolute;
+  left: 15%;
+  bottom: 20%;
+  width: 70%;
+  height: 36%;
+  z-index: 2;
+  border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+  background:
+    radial-gradient(ellipse at 34% 30%, rgba(255, 255, 255, 0.95), transparent 55%),
+    radial-gradient(ellipse at 62% 62%, rgba(255, 255, 255, 0.85), transparent 60%),
+    linear-gradient(180deg, #ffffff, #e7e2d4 55%, #cfc9ba);
+  box-shadow:
+    inset 0 -10px 16px rgba(0, 0, 0, 0.12),
+    0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.santa__face {
+  position: absolute;
+  left: 30%;
+  bottom: 38%;
+  width: 40%;
+  aspect-ratio: 1;
+  z-index: 3;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 34%, #ffd9b0, #f0b184 68%, #dd9663);
+}
+
+.santa__ear {
+  position: absolute;
+  bottom: 47%;
+  width: 10%;
+  height: 11%;
+  z-index: 2;
+  border-radius: 50%;
+  background: #eaa376;
+}
+
+.santa__ear--left {
+  left: 26%;
+}
+
+.santa__ear--right {
+  right: 26%;
+}
+
+.santa__brow {
+  position: absolute;
+  bottom: 56%;
+  width: 11%;
+  height: 4%;
+  z-index: 5;
+  border-radius: 999px;
+  background: #f2eee2;
+}
+
+.santa__brow--left {
+  left: 35%;
+  transform: rotate(-6deg);
+}
+
+.santa__brow--right {
+  right: 35%;
+  transform: rotate(6deg);
+}
+
+.santa__eye {
+  position: absolute;
+  bottom: 51%;
+  width: 6%;
+  aspect-ratio: 1;
+  z-index: 6;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #6b4a35, #241610 70%);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22);
+}
+
+.santa__eye--left {
+  left: 37%;
+}
+
+.santa__eye--right {
+  right: 37%;
+}
+
+.santa__cheek {
+  position: absolute;
+  bottom: 44%;
+  width: 9%;
+  aspect-ratio: 1;
+  z-index: 4;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 110, 90, 0.55), transparent 70%);
+}
+
+.santa__cheek--left {
+  left: 31%;
+}
+
+.santa__cheek--right {
+  right: 31%;
+}
+
+.santa__nose {
+  position: absolute;
+  left: 46%;
+  bottom: 45%;
+  width: 10%;
+  height: 8%;
+  z-index: 7;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #ffb3a0, #e8836f 60%, #d16650);
+  box-shadow: 0 2px 4px rgba(150, 50, 30, 0.4);
+}
+
+.santa__mustache {
+  position: absolute;
+  bottom: 40%;
+  width: 17%;
+  height: 9%;
+  z-index: 6;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff, #ded9cb);
+}
+
+.santa__mustache--left {
+  left: 34%;
+  transform: rotate(14deg);
+}
+
+.santa__mustache--right {
+  right: 34%;
+  transform: rotate(-14deg);
+}
+
+.santa__hat {
+  position: absolute;
+  left: 17%;
+  bottom: 63%;
+  width: 68%;
+  height: 31%;
+  z-index: 4;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(160deg, #d2453a, var(--red) 45%, var(--red-dark));
+  filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, 0.25));
+}
+
+.santa__brim {
+  position: absolute;
+  left: 14%;
+  bottom: 61%;
+  width: 74%;
+  height: 10%;
+  z-index: 5;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff, #e9e4d6 60%, #d3cdbe);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18);
+  transform: rotate(-2deg);
+}
+
+.santa__pompom {
+  position: absolute;
+  left: 40%;
+  bottom: 91%;
+  width: 18%;
+  aspect-ratio: 1;
+  z-index: 6;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #ffffff, #ece7da 62%, #d2ccbd);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 /* Tree ------------------------------------------------------------------- */
 .tree {
   position: absolute;
-  left: clamp(30px, 6vw, 48px);
-  bottom: 10vh;
-  width: clamp(120px, 42vmin, 300px);
-  height: clamp(220px, 42vh, 420px);
+  left: 0;
+  right: 0;
+  bottom: -3vh;
+  width: min(114vw, 640px);
+  height: 78vh;
+  margin-inline: auto;
   z-index: 3;
   filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.35));
   will-change: transform;
@@ -156,9 +367,9 @@ body {
 }
 
 .tree__layer--base {
-  bottom: 12%;
+  bottom: 1%;
   width: 100%;
-  height: 48%;
+  height: 52%;
   background-image:
     radial-gradient(circle at 30% 78%, #f6d98a 0 3.2%, transparent 3.7%),
     radial-gradient(circle at 68% 82%, #e05d5d 0 2.8%, transparent 3.3%),
@@ -168,9 +379,9 @@ body {
 }
 
 .tree__layer--mid {
-  bottom: 34%;
+  bottom: 35%;
   width: 78%;
-  height: 42%;
+  height: 44%;
   background-image:
     radial-gradient(circle at 36% 70%, #e05d5d 0 3.2%, transparent 3.7%),
     radial-gradient(circle at 66% 74%, #9fd6ff 0 2.6%, transparent 3.1%),
@@ -178,9 +389,9 @@ body {
 }
 
 .tree__layer--top {
-  bottom: 56%;
+  bottom: 59%;
   width: 56%;
-  height: 38%;
+  height: 42%;
   background-image:
     radial-gradient(circle at 46% 70%, #f6d98a 0 3.4%, transparent 3.9%),
     linear-gradient(160deg, #3a9261, #1a6337 62%, #0f4728);
@@ -189,9 +400,9 @@ body {
 .tree__trunk {
   position: absolute;
   left: 50%;
-  bottom: 0;
-  width: 12%;
-  height: 14%;
+  bottom: -2%;
+  width: 10%;
+  height: 9%;
   transform: translateX(-50%);
   border-radius: 3px 3px 1px 1px;
   background: linear-gradient(90deg, #5b3620, #8a5533 45%, #4a2a18);
@@ -200,9 +411,10 @@ body {
 .tree__star {
   position: absolute;
   left: 50%;
-  top: -7%;
-  width: 24%;
+  top: -5%;
+  width: 18%;
   aspect-ratio: 1;
+  z-index: 2;
   transform: translateX(-50%);
   clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
   background: linear-gradient(180deg, #fff3c4, #f6cf6a 55%, #e3a93c);
@@ -213,318 +425,6 @@ body {
 @keyframes starPulse {
   from { filter: drop-shadow(0 0 5px rgba(255, 226, 140, 0.6)); }
   to { filter: drop-shadow(0 0 14px rgba(255, 226, 140, 1)); }
-}
-
-/* Fireplace -------------------------------------------------------------- */
-.fireplace {
-  position: absolute;
-  right: clamp(30px, 6vw, 48px);
-  bottom: 10vh;
-  width: clamp(112px, 32vmin, 240px);
-  height: clamp(150px, 30vh, 280px);
-  z-index: 3;
-  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.35));
-  will-change: transform;
-}
-
-.fireplace__chimney,
-.fireplace__body {
-  position: absolute;
-  background-color: #7d4033;
-  background-image: var(--brick);
-}
-
-.fireplace__chimney {
-  left: 34%;
-  bottom: 76%;
-  width: 32%;
-  height: 28%;
-  border-radius: 4px 4px 0 0;
-}
-
-.fireplace__body {
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 80%;
-  border-radius: 6px 6px 0 0;
-  box-shadow:
-    inset 0 0 0 2px rgba(0, 0, 0, 0.18),
-    inset 0 -14px 24px rgba(0, 0, 0, 0.28);
-}
-
-.fireplace__mantel {
-  position: absolute;
-  left: -6%;
-  bottom: 62%;
-  width: 112%;
-  height: 8%;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #9a6a43, #6b4426 70%, #4e3019);
-  box-shadow:
-    0 -3px 0 rgba(255, 255, 255, 0.75),
-    0 6px 12px rgba(0, 0, 0, 0.35);
-  z-index: 3;
-}
-
-.fireplace__glow {
-  position: absolute;
-  left: 50%;
-  bottom: 6%;
-  width: 120%;
-  height: 72%;
-  transform: translateX(-50%);
-  background: radial-gradient(ellipse at 50% 82%, rgba(255, 158, 66, 0.5), transparent 68%);
-  filter: blur(12px);
-  animation: glowPulse 2.4s ease-in-out infinite alternate;
-}
-
-@keyframes glowPulse {
-  from { opacity: 0.55; }
-  to { opacity: 1; }
-}
-
-.fireplace__opening {
-  position: absolute;
-  left: 50%;
-  bottom: 4%;
-  width: 66%;
-  height: 54%;
-  transform: translateX(-50%);
-  overflow: hidden;
-  border-radius: 46% 46% 6px 6px / 34% 34% 6px 6px;
-  background: radial-gradient(ellipse at 50% 100%, #3a1608, #150805 70%);
-  box-shadow:
-    inset 0 10px 22px rgba(0, 0, 0, 0.85),
-    inset 0 -6px 14px rgba(255, 140, 60, 0.25);
-  z-index: 2;
-}
-
-.flame {
-  position: absolute;
-  bottom: 15%;
-  border-radius: 50% 50% 42% 42% / 62% 62% 38% 38%;
-  background: radial-gradient(ellipse at 50% 100%, #fff3b0 0%, #ffd166 30%, #ff9f43 55%, #ef6b2b 76%, transparent 80%);
-  transform-origin: 50% 100%;
-  animation: flame 1.5s ease-in-out infinite alternate;
-}
-
-.flame--1 {
-  left: 20%;
-  width: 30%;
-  height: 46%;
-  animation-delay: -0.4s;
-}
-
-.flame--2 {
-  left: 38%;
-  width: 34%;
-  height: 60%;
-  animation-delay: -0.9s;
-}
-
-.flame--3 {
-  left: 59%;
-  width: 28%;
-  height: 42%;
-  animation-delay: -0.2s;
-}
-
-@keyframes flame {
-  from { transform: scale(0.92, 0.9) translateY(2%); opacity: 0.85; }
-  to { transform: scale(1.05, 1.08) translateY(-2%); opacity: 1; }
-}
-
-.fireplace__logs {
-  position: absolute;
-  left: 12%;
-  bottom: 10%;
-  width: 76%;
-  height: 12%;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #7a4426, #3f2113);
-  box-shadow: inset 0 2px 2px rgba(255, 180, 90, 0.45);
-  transform: rotate(-2deg);
-}
-
-/* Elf peeking from behind the tree --------------------------------------- */
-.elf {
-  position: absolute;
-  left: clamp(144px, 40vw, 260px);
-  bottom: 12vh;
-  width: clamp(64px, 15vmin, 104px);
-  height: clamp(94px, 21vmin, 152px);
-  z-index: 2;
-  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
-  will-change: transform;
-}
-
-.elf__inner {
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 100%;
-  animation: elfPeek 7s ease-in-out infinite;
-}
-
-@keyframes elfPeek {
-  0%, 58%, 100% { transform: translateX(0) rotate(0deg); }
-  70%, 84% { transform: translateX(14px) rotate(2deg); }
-}
-
-.elf__body {
-  position: absolute;
-  bottom: 0;
-  left: 18%;
-  width: 64%;
-  height: 38%;
-  border-radius: 42% 42% 30% 30% / 30% 30% 20% 20%;
-  background: linear-gradient(160deg, #2f7d4f, #14532d 68%, #0b3a20);
-  box-shadow: inset -4px -6px 10px rgba(0, 0, 0, 0.25);
-}
-
-.elf__belt {
-  position: absolute;
-  bottom: 15%;
-  left: 20%;
-  width: 60%;
-  height: 5%;
-  border-radius: 2px;
-  background: #2a1a10;
-  z-index: 2;
-}
-
-.elf__boot {
-  position: absolute;
-  bottom: 0;
-  width: 24%;
-  height: 11%;
-  border-radius: 45% 45% 25% 25%;
-  background: linear-gradient(180deg, #3a2a1c, #1d120a);
-  z-index: 2;
-}
-
-.elf__boot--left {
-  left: 20%;
-}
-
-.elf__boot--right {
-  right: 20%;
-}
-
-.elf__collar {
-  position: absolute;
-  bottom: 31%;
-  left: 25%;
-  width: 50%;
-  height: 8%;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #fffdf4, #dbe7f7);
-  z-index: 2;
-}
-
-.elf__head {
-  position: absolute;
-  bottom: 33%;
-  left: 24%;
-  width: 52%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #ffd9a8, #eeb37a 72%, #d99a63);
-  z-index: 3;
-}
-
-.elf__ear {
-  position: absolute;
-  bottom: 47%;
-  width: 22%;
-  height: 15%;
-  background: #eeb37a;
-  z-index: 2;
-}
-
-.elf__ear--left {
-  left: 6%;
-  clip-path: polygon(100% 50%, 0% 0%, 0% 100%);
-  transform: rotate(-8deg);
-}
-
-.elf__ear--right {
-  right: 6%;
-  clip-path: polygon(0% 50%, 100% 0%, 100% 100%);
-  transform: rotate(8deg);
-}
-
-.elf__eye {
-  position: absolute;
-  bottom: 50%;
-  width: 9%;
-  height: 9%;
-  border-radius: 50%;
-  background: #3a2214;
-  z-index: 4;
-}
-
-.elf__eye--left {
-  left: 37%;
-}
-
-.elf__eye--right {
-  right: 37%;
-}
-
-.elf__nose {
-  position: absolute;
-  bottom: 45%;
-  left: 45%;
-  width: 11%;
-  height: 8%;
-  border-radius: 50%;
-  background: #f1a56e;
-  z-index: 4;
-}
-
-.elf__smile {
-  position: absolute;
-  bottom: 40%;
-  left: 39%;
-  width: 23%;
-  height: 10%;
-  border-bottom: 2px solid #8a4b2a;
-  border-radius: 0 0 50% 50%;
-  z-index: 4;
-}
-
-.elf__hat {
-  position: absolute;
-  bottom: 70%;
-  left: 12%;
-  width: 76%;
-  height: 34%;
-  background: linear-gradient(160deg, #3a9261, #1a6337 62%, #0f4728);
-  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-  z-index: 5;
-}
-
-.elf__hat::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 20%;
-  background: #c0392b;
-}
-
-.elf__bell {
-  position: absolute;
-  bottom: 66%;
-  left: 44%;
-  width: 12%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff3c4, #f6cf6a 60%, #e3a93c);
-  box-shadow: 0 0 6px rgba(255, 226, 140, 0.8);
-  z-index: 6;
 }
 
 /* Snow ------------------------------------------------------------------- */
@@ -545,6 +445,17 @@ body {
   padding: 0 6vw;
   text-align: center;
   pointer-events: none;
+}
+
+.greeting::before {
+  content: "";
+  position: absolute;
+  top: -140px;
+  left: -6vw;
+  right: -6vw;
+  height: 42vh;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(3, 6, 16, 0.9) 0%, rgba(3, 6, 16, 0.6) 55%, transparent 100%);
 }
 
 .greeting__kicker {
@@ -746,7 +657,7 @@ body {
 /* Landscape: keep everything visible on short screens --------------------- */
 @media (orientation: landscape) and (max-height: 600px) {
   .greeting {
-    top: calc(env(safe-area-inset-top, 0px) + 2.4vh);
+    top: calc(env(safe-area-inset-top, 0px) + 1.6vh);
   }
 
   .greeting__kicker,
@@ -758,29 +669,25 @@ body {
     font-size: clamp(1.5rem, 7.5vh, 3rem);
   }
 
+  .greeting::before {
+    top: -90px;
+    height: 56vh;
+  }
+
   .tree {
-    height: 68vh;
-    width: clamp(104px, 22vh, 230px);
-    bottom: 14vh;
+    bottom: -4vh;
+    width: min(66vh, 340px);
+    height: 86vh;
   }
 
-  .fireplace {
-    height: 42vh;
-    width: clamp(104px, 18vh, 210px);
-    bottom: 14vh;
+  .reveal--santa {
+    width: min(40vh, 280px);
+    height: 84vh;
   }
 
-  .moon {
-    top: 6%;
-    right: 10%;
-    width: clamp(40px, 12vh, 74px);
-  }
-
-  .elf {
-    left: clamp(100px, 16vw, 200px);
-    bottom: 14vh;
-    width: clamp(50px, 10vh, 80px);
-    height: clamp(72px, 14vh, 116px);
+  .reveal--cathedral {
+    width: min(58vh, 300px);
+    height: 92vh;
   }
 
   .overlay__panel {
@@ -792,9 +699,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .stars,
   .tree__star,
-  .flame,
-  .fireplace__glow,
-  .elf__inner,
   .hint::before {
     animation: none;
   }

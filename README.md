@@ -18,8 +18,10 @@ https://eltercerlugar.github.io/felicitacion-navidad/?nombre=Ana
 
 - **Abrir la postal**: pide permiso de micrófono y de sensores de movimiento (iOS lo exige tras un toque).
 - **Mover el móvil**: el paisaje se mueve con un ligero paralaje.
+- **Inclinar el móvil a la izquierda**: aparece Papá Noel desde el borde izquierdo.
+- **Inclinar el móvil a la derecha**: aparece la Catedral de León desde el borde derecho.
 - **Soplar al micrófono**: ráfaga de nieve.
-- Si se deniega algún permiso, la postal sigue funcionando; sin sensores, se puede arrastrar el dedo para mirar.
+- Si se deniega algún permiso, la postal sigue funcionando; sin sensores, se puede arrastrar el dedo para mirar y descubrir las sorpresas.
 - Todo ocurre en el navegador: no hay servidor, cuentas, cookies ni seguimiento.
 
 ## Desarrollo

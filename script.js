@@ -168,7 +168,7 @@
   }
 
   window.addEventListener('pointermove', (event) => {
-    if (hasOrientation || reduceMotion) return;
+    if (hasOrientation) return;
     tilt.tx = (event.clientX / window.innerWidth) * 2 - 1;
     tilt.ty = (event.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
@@ -177,6 +177,17 @@
     el,
     depth: Number(el.dataset.depth) || 1,
   }));
+
+  /* Surprise reveals ------------------------------------------------------- */
+  const santaReveal = document.querySelector('.reveal--santa');
+  const cathedralReveal = document.querySelector('.reveal--cathedral');
+  const REVEAL_START = 0.12;
+  const REVEAL_FULL = 0.62;
+
+  function revealAmount(value) {
+    const t = clamp((value - REVEAL_START) / (REVEAL_FULL - REVEAL_START), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
 
   /* Animation loop --------------------------------------------------------- */
   let last = performance.now();
@@ -197,6 +208,11 @@
       const ease = reduceMotion ? 1 : Math.min(1, dt * 5);
       tilt.x += (tilt.tx - tilt.x) * ease;
       tilt.y += (tilt.ty - tilt.y) * ease;
+
+      const leftReveal = revealAmount(-tilt.x);
+      const rightReveal = revealAmount(tilt.x);
+      santaReveal.style.transform = `translate3d(${((leftReveal - 1) * 108).toFixed(2)}%, 0, 0)`;
+      cathedralReveal.style.transform = `translate3d(${((1 - rightReveal) * 108).toFixed(2)}%, 0, 0)`;
 
       if (!reduceMotion) {
         const idleX = Math.sin(now / 5200) * 0.08;
