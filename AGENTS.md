@@ -15,7 +15,9 @@ Mobile web card opened from a shared URL on a smartphone:
   no build step, no package manager, no frameworks.
 - Do not add npm, bundlers, or frameworks unless the user asks.
 - Artwork is CSS shapes and gradients; no image files, CDNs, or external fonts.
-- Hosted with GitHub Pages (branch `main`, repo root) over HTTPS; the repo is public.
+- Hosted with GitHub Pages via `.github/workflows/pages.yml` (build type `workflow`)
+  over HTTPS; the repo is public. Do not switch back to the legacy branch builder:
+  it got stuck ("Deployment failed, try again later").
 - Preview with `python -m http.server`. Microphone and motion APIs need a secure
   context: `localhost` or HTTPS. A phone hitting a LAN `http://IP` URL is not a
   secure context, so test sensors on the Pages URL or via an HTTPS tunnel.

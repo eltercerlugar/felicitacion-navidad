@@ -34,4 +34,4 @@ Abre <http://localhost:8000>. El micrófono y los sensores requieren un contexto
 
 ## Publicación
 
-GitHub Pages sirve la rama `main` (raíz del repositorio). Cada push a `main` publica la web; si el móvil sigue viendo una versión antigua, fuerza la recarga.
+GitHub Pages publica la raíz del repositorio con el workflow `.github/workflows/pages.yml` en cada push a `main`. En **Settings → Pages**, la fuente debe ser **GitHub Actions** (no la rama). Si el móvil sigue viendo una versión antigua, fuerza la recarga.
