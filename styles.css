@@ -138,9 +138,9 @@ body {
 /* Tree ------------------------------------------------------------------- */
 .tree {
   position: absolute;
-  left: clamp(4px, 4vw, 32px);
+  left: clamp(30px, 6vw, 48px);
   bottom: 10vh;
-  width: clamp(140px, 44vmin, 300px);
+  width: clamp(120px, 42vmin, 300px);
   height: clamp(220px, 42vh, 420px);
   z-index: 3;
   filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.35));
@@ -218,9 +218,9 @@ body {
 /* Fireplace -------------------------------------------------------------- */
 .fireplace {
   position: absolute;
-  right: clamp(6px, 4vw, 28px);
+  right: clamp(30px, 6vw, 48px);
   bottom: 10vh;
-  width: clamp(130px, 34vmin, 240px);
+  width: clamp(112px, 32vmin, 240px);
   height: clamp(150px, 30vh, 280px);
   z-index: 3;
   filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.35));
@@ -347,6 +347,186 @@ body {
   transform: rotate(-2deg);
 }
 
+/* Elf peeking from behind the tree --------------------------------------- */
+.elf {
+  position: absolute;
+  left: clamp(144px, 40vw, 260px);
+  bottom: 12vh;
+  width: clamp(64px, 15vmin, 104px);
+  height: clamp(94px, 21vmin, 152px);
+  z-index: 2;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+  will-change: transform;
+}
+
+.elf__inner {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  animation: elfPeek 7s ease-in-out infinite;
+}
+
+@keyframes elfPeek {
+  0%, 58%, 100% { transform: translateX(0) rotate(0deg); }
+  70%, 84% { transform: translateX(14px) rotate(2deg); }
+}
+
+.elf__body {
+  position: absolute;
+  bottom: 0;
+  left: 18%;
+  width: 64%;
+  height: 38%;
+  border-radius: 42% 42% 30% 30% / 30% 30% 20% 20%;
+  background: linear-gradient(160deg, #2f7d4f, #14532d 68%, #0b3a20);
+  box-shadow: inset -4px -6px 10px rgba(0, 0, 0, 0.25);
+}
+
+.elf__belt {
+  position: absolute;
+  bottom: 15%;
+  left: 20%;
+  width: 60%;
+  height: 5%;
+  border-radius: 2px;
+  background: #2a1a10;
+  z-index: 2;
+}
+
+.elf__boot {
+  position: absolute;
+  bottom: 0;
+  width: 24%;
+  height: 11%;
+  border-radius: 45% 45% 25% 25%;
+  background: linear-gradient(180deg, #3a2a1c, #1d120a);
+  z-index: 2;
+}
+
+.elf__boot--left {
+  left: 20%;
+}
+
+.elf__boot--right {
+  right: 20%;
+}
+
+.elf__collar {
+  position: absolute;
+  bottom: 31%;
+  left: 25%;
+  width: 50%;
+  height: 8%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffdf4, #dbe7f7);
+  z-index: 2;
+}
+
+.elf__head {
+  position: absolute;
+  bottom: 33%;
+  left: 24%;
+  width: 52%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffd9a8, #eeb37a 72%, #d99a63);
+  z-index: 3;
+}
+
+.elf__ear {
+  position: absolute;
+  bottom: 47%;
+  width: 22%;
+  height: 15%;
+  background: #eeb37a;
+  z-index: 2;
+}
+
+.elf__ear--left {
+  left: 6%;
+  clip-path: polygon(100% 50%, 0% 0%, 0% 100%);
+  transform: rotate(-8deg);
+}
+
+.elf__ear--right {
+  right: 6%;
+  clip-path: polygon(0% 50%, 100% 0%, 100% 100%);
+  transform: rotate(8deg);
+}
+
+.elf__eye {
+  position: absolute;
+  bottom: 50%;
+  width: 9%;
+  height: 9%;
+  border-radius: 50%;
+  background: #3a2214;
+  z-index: 4;
+}
+
+.elf__eye--left {
+  left: 37%;
+}
+
+.elf__eye--right {
+  right: 37%;
+}
+
+.elf__nose {
+  position: absolute;
+  bottom: 45%;
+  left: 45%;
+  width: 11%;
+  height: 8%;
+  border-radius: 50%;
+  background: #f1a56e;
+  z-index: 4;
+}
+
+.elf__smile {
+  position: absolute;
+  bottom: 40%;
+  left: 39%;
+  width: 23%;
+  height: 10%;
+  border-bottom: 2px solid #8a4b2a;
+  border-radius: 0 0 50% 50%;
+  z-index: 4;
+}
+
+.elf__hat {
+  position: absolute;
+  bottom: 70%;
+  left: 12%;
+  width: 76%;
+  height: 34%;
+  background: linear-gradient(160deg, #3a9261, #1a6337 62%, #0f4728);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  z-index: 5;
+}
+
+.elf__hat::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 20%;
+  background: #c0392b;
+}
+
+.elf__bell {
+  position: absolute;
+  bottom: 66%;
+  left: 44%;
+  width: 12%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3c4, #f6cf6a 60%, #e3a93c);
+  box-shadow: 0 0 6px rgba(255, 226, 140, 0.8);
+  z-index: 6;
+}
+
 /* Snow ------------------------------------------------------------------- */
 .snow {
   position: absolute;
@@ -404,7 +584,7 @@ body {
 .toast {
   position: absolute;
   left: 50%;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 64px);
   z-index: 9;
   max-width: calc(100% - 32px);
   margin: 0;
@@ -425,6 +605,48 @@ body {
 .toast.is-visible {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+/* Blow hint -------------------------------------------------------------- */
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  z-index: 8;
+  margin: 0;
+  padding: 0.55em 1.05em;
+  transform: translate(-50%, 8px);
+  border-radius: 999px;
+  background: rgba(8, 14, 30, 0.72);
+  border: 1px solid rgba(246, 217, 138, 0.22);
+  color: #e8eefb;
+  font-size: clamp(0.72rem, 2.4vmin, 0.85rem);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hint::before {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.55em;
+  border-radius: 50%;
+  background: var(--gold);
+  vertical-align: 0.05em;
+  animation: hintPulse 1.6s ease-in-out infinite;
+}
+
+.hint.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
 }
 
 /* Overlay ---------------------------------------------------------------- */
@@ -554,6 +776,13 @@ body {
     width: clamp(40px, 12vh, 74px);
   }
 
+  .elf {
+    left: clamp(100px, 16vw, 200px);
+    bottom: 14vh;
+    width: clamp(50px, 10vh, 80px);
+    height: clamp(72px, 14vh, 116px);
+  }
+
   .overlay__panel {
     max-height: 92dvh;
   }
@@ -564,12 +793,15 @@ body {
   .stars,
   .tree__star,
   .flame,
-  .fireplace__glow {
+  .fireplace__glow,
+  .elf__inner,
+  .hint::before {
     animation: none;
   }
 
   .overlay,
-  .toast {
+  .toast,
+  .hint {
     transition-duration: 0.01ms;
   }
 }

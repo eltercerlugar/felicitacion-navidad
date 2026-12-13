@@ -28,6 +28,12 @@ Mobile web card opened from a shared URL on a smartphone:
 - Sensor APIs are permission-gated and not universal: iOS needs a user-gesture
   request for motion, mic needs `getUserMedia`. Degrade gracefully when denied
   or unsupported (pointer drag is the fallback for looking around).
+- Blow detection must stay strict (current low-band level `> 0.5`): ambient room
+  noise used to trigger the snow gust all the time. The `#hint` pill invites the
+  user to blow and hides after the first gust; do not silence it permanently.
+- Parallax uses `data-depth` plus generous screen margins. Do not raise foreground
+  depths or the `34`/`23` px factors without checking the tree and fireplace do not
+  clip at maximum tilt.
 - Personalization is `?nombre=`, defaulting to `familia` when absent/empty;
   render it with `textContent`, never HTML. Keep the URL decode and the 32-char cap.
 - Privacy: never commit family photos or real names; everything is client-side,

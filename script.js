@@ -5,6 +5,7 @@
   const overlay = document.getElementById('overlay');
   const startButton = document.getElementById('start');
   const toastEl = document.getElementById('toast');
+  const hintEl = document.getElementById('hint');
   const canvas = document.getElementById('snow');
   const ctx = canvas.getContext('2d');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,6 +35,26 @@
     toastTimer = window.setTimeout(() => {
       toastEl.classList.remove('is-visible');
     }, 5600);
+  }
+
+  /* Blow hint -------------------------------------------------------------- */
+  let hintTimer = 0;
+  let hintVisible = false;
+  let hasBlown = false;
+
+  function showHint() {
+    if (hasBlown) return;
+    hintVisible = true;
+    hintEl.classList.add('is-visible');
+    window.clearTimeout(hintTimer);
+    hintTimer = window.setTimeout(hideHint, 14000);
+  }
+
+  function hideHint() {
+    if (!hintVisible) return;
+    hintVisible = false;
+    window.clearTimeout(hintTimer);
+    hintEl.classList.remove('is-visible');
   }
 
   /* Snow ------------------------------------------------------------------- */
@@ -118,11 +139,13 @@
     for (let i = 1; i <= bins; i += 1) low += freqData[i];
     low = low / bins / 255;
 
-    if (!blowing && low > 0.3) {
+    if (!blowing && low > 0.5) {
       blowing = true;
+      hasBlown = true;
+      hideHint();
       wind.dir = Math.random() < 0.5 ? -1 : 1;
     }
-    if (low > 0.16) loudUntil = now + 180;
+    if (low > 0.3) loudUntil = now + 220;
     if (blowing && now > loudUntil) blowing = false;
   }
 
@@ -169,18 +192,18 @@
       wind.strength += (wind.target - wind.strength) * Math.min(1, dt * 3);
 
       const gust = wind.strength;
-      const gustX = wind.dir * (75 + Math.sin(now / 85) * 30) * gust;
+      const gustX = wind.dir * (120 + Math.sin(now / 75) * 45) * gust;
 
       const ease = reduceMotion ? 1 : Math.min(1, dt * 5);
       tilt.x += (tilt.tx - tilt.x) * ease;
       tilt.y += (tilt.ty - tilt.y) * ease;
 
       if (!reduceMotion) {
-        const idleX = Math.sin(now / 5200) * 0.06;
-        const idleY = Math.cos(now / 6100) * 0.05;
+        const idleX = Math.sin(now / 5200) * 0.08;
+        const idleY = Math.cos(now / 6100) * 0.06;
         for (const layer of layers) {
-          const x = ((tilt.x + idleX) * layer.depth * 16).toFixed(2);
-          const y = ((tilt.y + idleY) * layer.depth * 11).toFixed(2);
+          const x = ((tilt.x + idleX) * layer.depth * 34).toFixed(2);
+          const y = ((tilt.y + idleY) * layer.depth * 23).toFixed(2);
           layer.el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         }
       }
@@ -194,7 +217,7 @@
           flake.drift +
           Math.sin(flake.sway) * 12 +
           gustX * (0.55 + flake.r * 0.2) +
-          tilt.x * 10
+          tilt.x * 14
         ) * dt;
         flake.y += (flake.fall + gust * 18) * dt;
 
@@ -258,6 +281,10 @@
       toast('Sin micrófono: mueve el móvil para mirar. Para soplar, permite el micrófono y recarga.');
     } else if (!motionAllowed) {
       toast('Sin sensores de movimiento: arrastra el dedo para mirar.');
+    }
+
+    if (micAllowed) {
+      window.setTimeout(showHint, 900);
     }
   }
 
